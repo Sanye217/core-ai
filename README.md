@@ -61,14 +61,29 @@ You can use any wallet or exchange to send funds.
 
 Every new account needs an email, first name and last name. The wallet is only used to pay.
 
-```bash
-# Default: prints a hosted payment link; pay with any wallet, then finalize
-helius signup --email you@example.com --first-name Jane --last-name Doe
-helius signup --resume
+**Hosted checkout (default)**
 
-# Or autopay from the funded keypair
+```bash
+helius signup --email you@example.com --first-name Jane --last-name Doe
+```
+
+Open the printed link and review the payment request. Helius bills in [USDC on Solana](https://www.helius.dev/docs/billing/pay-with-crypto). If your USDC is on a different network, use a wallet funded on Solana before approving the payment.
+
+After paying, return to the same CLI environment and resume the pending signup. This checks the existing payment without sending another transfer.
+
+```bash
+helius signup --resume
+```
+
+**Autopay (alternative)**
+
+If you funded the local keypair in step 2 and want it to pay directly, start signup with `--pay` instead of using the hosted flow.
+
+```bash
 helius signup --pay --email you@example.com --first-name Jane --last-name Doe
 ```
+
+New projects start without an API key. Run `helius apikeys create` to create your first key before trying the examples below.
 
 **Step 4 — Start using the CLI**
 
